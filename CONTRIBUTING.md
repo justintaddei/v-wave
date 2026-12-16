@@ -20,19 +20,19 @@ This project uses pnpm for package management. Installation instructions can be 
 
 ## Setup
 
-Run `pnpm install` to install dependencies and set up git commit hooks.  
+Run `pnpm install` to install dependencies and set up git commit hooks.
 
 **If you're using VSCode, I recommend installing the following extensions:**
 
-- [biome](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) (for displaying linting/formatting errors)
+- [oxc](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) (for displaying linting/formatting errors from oxlint and oxfmt)
 - [vitest](https://marketplace.visualstudio.com/items?itemName=vitest.explorer) (for displaying vitest test results in the editor)
-
 
 ## Development
 
 ### Testing
 
-This project uses [vitest](https://vitest.dev/) for testing.  
+This project uses [vitest](https://vitest.dev/) for testing.
+
 > If you're familiar with Jest, you should be able to write most tests using your existing knowledge, substituting `jest.*` functions for `vi.*`.
 
 Run `pnpm test` or `pnpm test:watch` to run the test suite.  
@@ -43,14 +43,13 @@ Test files should follow this naming convention: `<name of source file>.test.ts`
 
 ### Linting and formatting
 
-Run `pnpm lint` to lint and format the project.  
-Run `pnpm lint:no-write` to lint the project without writing any changes.
+Run `pnpm lint` to lint the project (including type checking), or `pnpm lint:fix` to also apply fixes.  
+Run `pnpm fmt` to format the project, or `pnpm fmt:check` to check formatting without writing any changes.
 
 ### Building
 
 Run `pnpm build` to build the project for production.  
 Run `pnpm dev` to build the project and watch for changes.
-
 
 ## Raising a pull request
 

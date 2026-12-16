@@ -1,5 +1,5 @@
 name: Dependabot auto-approve & auto-merge
-on: 
+on:
   pull_request:
 
 permissions:
@@ -14,13 +14,12 @@ jobs:
     steps:
       - name: Dependabot metadata
         id: dependabot-metadata
-        uses: dependabot/fetch-metadata@v3
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - uses: actions/checkout@v7
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Approve a PR
-        run: 
-          gh pr review --approve "$PR_URL"
+        run: gh pr review --approve "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

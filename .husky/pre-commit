@@ -1,1 +1,1 @@
-pnpm lint:no-write && pnpm test
+pnpm fmt:check && pnpm lint && pnpm test

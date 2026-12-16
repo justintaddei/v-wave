@@ -9,7 +9,7 @@ The material-ripple directive for Vue that actually works
 </p>
 
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/justintaddei/v-wave/main.yml?logo=github&label=checks)
-![Vue Support](https://img.shields.io/badge/vue-2%20&%203-1cb884.svg?style=flat)
+![Vue Support](https://img.shields.io/badge/vue-3-1cb884.svg?style=flat)
 [![Issues](https://img.shields.io/github/issues-raw/justintaddei/v-wave.svg?style=flat)](https://github.com/justintaddei/v-wave/issues)
 ![NPM version](https://img.shields.io/npm/v/v-wave.svg?style=flat)
 ![Downloads per month](https://img.shields.io/npm/dm/v-wave.svg?style=flat)
@@ -113,37 +113,18 @@ const app = createApp(App)
 app.use(VWave)
 ```
 
-<details>
-    <summary>Vue 2</summary>
-
-```js
-// Vue 2
-
-import Vue from 'vue'
-import VWave from 'v-wave'
-
-Vue.use(VWave)
-```
-
-</details>
-
 or
 
 #### Nuxt <!-- omit in toc -->
 
-```js
-// nuxt.config.js
-
-// Nuxt 3
-export default {
-    modules: ['v-wave/nuxt']
-}
-
-// Nuxt 2
-export default {
-    modules: ['v-wave/nuxt/v2']
-}
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['v-wave/nuxt'],
+})
 ```
+
+> Requires Nuxt 4 or later.
 
 ### Via CDN
 
@@ -151,12 +132,12 @@ export default {
     <summary>Expand examples</summary>
 
 ```html
-<script src="https://unpkg.com/v-wave"></script>
-```
+<script type="module">
+  import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js'
+  import VWave from 'https://unpkg.com/v-wave'
 
-```js
-// With a CDN, `VWave` is made available as a global
-Vue.use(VWave)
+  createApp({}).use(VWave).mount('#app')
+</script>
 ```
 
 </details>
@@ -183,43 +164,24 @@ const app = createApp(App)
 app.use(VWave, {
   color: 'red',
   initialOpacity: 0.5,
-  easing: 'ease-in'
+  easing: 'ease-in',
 })
 ```
-
-<details>
-    <summary>Vue 2</summary>
-
-```js
-// Vue 2
-
-import Vue from 'vue'
-import VWave from 'v-wave'
-
-Vue.use(VWave, {
-  color: 'red',
-  initialOpacity: 0.5,
-  easing: 'ease-in'
-})
-```
-
-</details>
 
 or
 
 #### Nuxt <!-- omit in toc -->
 
-```js
-// nuxt.config.js
-
-export default {
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
   modules: ['v-wave/nuxt'],
   vWave: {
     color: 'red',
     initialOpacity: 0.5,
-    easing: 'ease-in'
-  }
-}
+    easing: 'ease-in',
+  },
+})
 ```
 
 ### Configuring locally
@@ -509,18 +471,18 @@ export default {
 > Sets the behavior of the wave when used with triggers. (See the [dedicated section](#using-triggers) on triggers for more details).
 
 - `false`  
-   Disables the use of triggers. If a `v-wave-trigger` (without an ID) is present in the dom tree of this element, it will be ignored (i.e. `v-wave` always behaves as if there's no trigger).
+  Disables the use of triggers. If a `v-wave-trigger` (without an ID) is present in the dom tree of this element, it will be ignored (i.e. `v-wave` always behaves as if there's no trigger).
 - `true`  
-   Requires a trigger to activate the ripple. `v-wave` assumes the presence of a `v-wave-trigger` (without an ID) in its dom tree. The ripple will only activate for `pointerdown` events on the trigger element.
+  Requires a trigger to activate the ripple. `v-wave` assumes the presence of a `v-wave-trigger` (without an ID) in its dom tree. The ripple will only activate for `pointerdown` events on the trigger element.
 - `"auto"`  
-   If a `v-wave-trigger` (without an ID) is present in the dom-tree of the v-wave element, it behaves as `trigger: true`, otherwise it behaves as `trigger: false`.
+  If a `v-wave-trigger` (without an ID) is present in the dom-tree of the v-wave element, it behaves as `trigger: true`, otherwise it behaves as `trigger: false`.
 - `string`  
-   Any string other than `"auto"` will be treated as an ID. `v-wave` will only activate when a `v-wave-trigger` with a matching ID receives a `pointerdown` event.
+  Any string other than `"auto"` will be treated as an ID. `v-wave` will only activate when a `v-wave-trigger` with a matching ID receives a `pointerdown` event.
 
   > This is different from the other values as it allows you to place the trigger element anywhere in the dom, while the others require the trigger to be a descendant.
 
 - `VWaveTrigger`  
-   A controller object returned by `VWave.createTrigger()`. This gives you full programmatic control over the wave. No pointer events are listened to, and the wave is activated by calling `trigger.press()` directly. See [Programmatic control](#programmatic-control) for details.
+  A controller object returned by `VWave.createTrigger()`. This gives you full programmatic control over the wave. No pointer events are listened to, and the wave is activated by calling `trigger.press()` directly. See [Programmatic control](#programmatic-control) for details.
 
 <details>
     <summary>Expand example</summary>
@@ -594,11 +556,7 @@ In the following example, the wave will only activate for the label element when
 <label v-wave>
   <span>Password</span>
   <input :type="showPassword ? 'text' : 'password'" />
-  <img
-    v-wave-trigger
-    src="eye.svg"
-    @click="() => showPassword = !showPassword"
-  />
+  <img v-wave-trigger src="eye.svg" @click="() => showPassword = !showPassword" />
 </label>
 ```
 
@@ -620,9 +578,9 @@ Use this if you need a wave to trigger as the resolve of some other action,
 or an event other than pointerdown.
 
 ```js
-import wave from "v-wave";
+import wave from 'v-wave'
 
-const trigger = wave.createTrigger();
+const trigger = wave.createTrigger()
 ```
 
 ```html
@@ -645,16 +603,16 @@ The returned object has three methods:
 
 ```js
 // Fire the wave from a specific position
-trigger.press({ x: 120, y: 80 });
+trigger.press({ x: 120, y: 80 })
 
 // Fire the wave from the center of the element
-trigger.press();
+trigger.press()
 
 // Later, dissolve the wave (only meaningful when waitForRelease: true)
-trigger.release();
+trigger.release()
 
 // Or cancel it entirely
-trigger.cancel();
+trigger.cancel()
 ```
 
 Because `MouseEvent`s and `PointerEvent`s have [`x`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/x) and [`y`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/y) properties, you can pass the event directly to `trigger.press()`.  
@@ -662,16 +620,12 @@ This example starts the wave when the user hovers the button, and dissolves the 
 
 ```html
 <script setup>
-  import wave from "v-wave";
-  const trigger = wave.createTrigger();
+  import wave from 'v-wave'
+  const trigger = wave.createTrigger()
 </script>
 
 <template>
-  <button
-    v-wave="{trigger}"
-    @pointerenter="trigger.press"
-    @pointerleave="trigger.release"
-  >
+  <button v-wave="{trigger}" @pointerenter="trigger.press" @pointerleave="trigger.release">
     Click me!
   </button>
 </template>
@@ -687,11 +641,9 @@ This example starts the wave when the user hovers the button, and dissolves the 
 #### Local registration with Composition API:
 
 ```html
-<script>
+<script setup>
   import VWave from 'v-wave'
-  const { vWave, vWaveTrigger } = VWave.createLocalWaveDirective({
-    /* global options */
-  })
+  const { vWave, vWaveTrigger } = VWave.createLocalWaveDirective({/* global options */})
 </script>
 
 <template>
@@ -704,43 +656,13 @@ This example starts the wave when the user hovers the button, and dissolves the 
 ```html
 <script>
   import VWave from 'v-wave'
-  const { wave, waveTrigger } = VWave.createLocalWaveDirective({
-    /* global options */
-  })
+  const { wave, waveTrigger } = VWave.createLocalWaveDirective({/* global options */})
 
   export default {
     directives: {
       wave,
-      waveTrigger
-    }
-  }
-</script>
-
-<template>
-  <button v-wave>Click me!</button>
-</template>
-```
-
-<details>
-    <summary>Vue 2</summary>
-
-If you are using Vue 2, you need to pass `"vue2"` as the second argument to `createLocalWaveDirective`
-
-```html
-<script>
-  import VWave from 'v-wave'
-  const { wave, waveTrigger } = VWave.createLocalWaveDirective(
-    {
-      /* global options */
+      waveTrigger,
     },
-    'vue2'
-  ) // this is the difference
-
-  export default {
-    directives: {
-      wave,
-      waveTrigger
-    }
   }
 </script>
 
@@ -748,8 +670,6 @@ If you are using Vue 2, you need to pass `"vue2"` as the second argument to `cre
   <button v-wave>Click me!</button>
 </template>
 ```
-
-</details>
 
 ### Changing the directive's name
 
@@ -759,11 +679,12 @@ Simply pass a new name for the directive using the `directive` option:
 ```js
 //main.js
 
-import Vue from 'vue'
+import { createApp } from 'vue'
 import VWave from 'v-wave'
+import App from './App.vue'
 
-Vue.use(VWave, {
-  directive: 'ripple'
+createApp(App).use(VWave, {
+  directive: 'ripple',
 })
 ```
 

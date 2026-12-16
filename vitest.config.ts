@@ -6,6 +6,5 @@ export default defineConfig({
     coverage: {
       reporter: ['text', 'html'],
     },
-    include: ['src/**/*.test.ts'],
   },
 })

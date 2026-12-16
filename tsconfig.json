@@ -1,17 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2016",
-    "module": "es2015",
+    "module": "ESNext",
     "lib": ["DOM", "es2016"],
-    "removeComments": false,
-    "moduleResolution": "Bundler",
-    "declaration": true,
-    "outDir": "./dist",
-    "strict": true,
-    "noImplicitAny": true,
     "noUncheckedIndexedAccess": true,
-    "noEmit": true
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": {
+      "v-wave": ["./src/core/index.ts"],
+      "#app": ["./node_modules/nuxt/dist/app/index.d.ts"]
+    }
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "nuxt"]
+  "include": ["src", "test"]
 }
