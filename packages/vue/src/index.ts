@@ -8,11 +8,6 @@ import {
 } from '@material-ripple/core'
 import { DEFAULT_PLUGIN_OPTIONS, type RippleOptions, type RipplePluginOptions } from './options'
 
-interface MaterialRippleInstallObject {
-  install: (app: App, globalUserOptions?: Partial<RipplePluginOptions>) => void
-  installed: boolean
-}
-
 interface DirectiveList {
   ripple: ObjectDirective
   vRipple: ObjectDirective
@@ -71,10 +66,14 @@ const createDirectives = (globalUserOptions: Partial<RippleOptions> = {}): Direc
   }
 }
 
-const MaterialRipple: MaterialRippleInstallObject & {
+interface RipplePlugin {
+  install: (app: App, globalUserOptions?: Partial<RipplePluginOptions>) => void
+  installed: boolean
   createDirectives: typeof createDirectives
   createTrigger: typeof createTrigger
-} = {
+}
+
+const MaterialRipple: RipplePlugin = {
   install(app: App, globalUserOptions = {}) {
     if (this.installed) return
     this.installed = true
