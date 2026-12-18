@@ -77,7 +77,7 @@ When you're ready to raise a pull request, please follow these steps:
 
    A check validates the title, and runs again when you edit it.
 
-2. When you commit your changes, a hook checks formatting, linting, and tests. Please do not commit using `git commit --no-verify`. If you do, the CI will fail for the pull request, and you'll need to fix the errors before it can be merged.
+2. When you commit your changes, a hook formats the staged files and lints them, applying fixes where it can. Please do not commit using `git commit --no-verify`. If you do, the CI will fail for the pull request, and you'll need to fix the errors before it can be merged. Tests run in the CI; run `pnpm test` locally before pushing.
 3. Please try to provide as much context as possible in the PR description as it will help me to review your changes more quickly.
 
 ## Releasing

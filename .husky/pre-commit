@@ -1,1 +1,0 @@
-pnpm fmt:check && pnpm lint && pnpm test

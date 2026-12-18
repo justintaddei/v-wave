@@ -17,14 +17,22 @@
     "test": "pnpm -r run test",
     "test:types": "pnpm -r run test:types",
     "test:coverage": "pnpm -r run test:coverage",
-    "prepare": "husky"
+    "prepare": "simple-git-hooks"
   },
   "devDependencies": {
     "@types/node": "catalog:dev",
-    "husky": "catalog:dev",
+    "nano-staged": "catalog:dev",
     "oxfmt": "catalog:dev",
     "oxlint": "catalog:dev",
+    "simple-git-hooks": "catalog:dev",
     "tsrs": "catalog:dev"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm nano-staged"
+  },
+  "nano-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern",
+    "*.{ts,tsx}": "oxlint --fix"
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"

@@ -189,18 +189,21 @@ catalogs:
     '@vitest/coverage-v8':
       specifier: ^5.1.2
       version: 5.1.2
-    husky:
-      specifier: ^9.1.7
-      version: 9.1.7
     jsdom:
       specifier: ^31.3.0
       version: 31.3.0
+    nano-staged:
+      specifier: ^1.0.2
+      version: 1.0.2
     oxfmt:
       specifier: ^0.83.0
       version: 0.83.0
     oxlint:
       specifier: ^1.98.0
       version: 1.98.0
+    simple-git-hooks:
+      specifier: ^2.14.0
+      version: 2.14.0
     tsdown:
       specifier: ^0.23.10
       version: 0.23.10
@@ -254,15 +257,18 @@ importers:
       '@types/node':
         specifier: catalog:dev
         version: 24.19.5
-      husky:
+      nano-staged:
         specifier: catalog:dev
-        version: 9.1.7
+        version: 1.0.2
       oxfmt:
         specifier: catalog:dev
         version: 0.83.0
       oxlint:
         specifier: catalog:dev
         version: 1.98.0
+      simple-git-hooks:
+        specifier: catalog:dev
+        version: 2.14.0
       tsrs:
         specifier: catalog:dev
         version: 7.1.0-rc.5
@@ -2603,11 +2609,6 @@ packages:
   httpxy@0.5.6:
     resolution: {integrity: sha512-iqc3nOxvNb5FxbhJozt8wNmHgjlmk4zzba512jMEXVwHCEBCbGAj49eGfy5PI8ts3/LFSFq8siiSNqwfY1AlfQ==}
 
-  husky@9.1.7:
-    resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
-    engines: {node: '>=18'}
-    hasBin: true
-
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
@@ -2921,6 +2922,11 @@ packages:
     peerDependenciesMeta:
       vite:
         optional: true
+
+  nano-staged@1.0.2:
+    resolution: {integrity: sha512-Fytar3zHLY99nlMfqPPbraxZodqQAHPpdPRyYaplL+lB9DCR6pUrafxbG+Btz4+7fO5Rm/+DO4ZeDO/nLSUMhw==}
+    engines: {node: ^22 || >= 24}
+    hasBin: true
 
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
@@ -3332,6 +3338,10 @@ packages:
 
   setprototypeof@1.2.0:
     resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
+
+  simple-git-hooks@2.14.0:
+    resolution: {integrity: sha512-kkTORPAuxQz2g1QUuN0J8yGWT28tjGBfPOdJ4xT7Vbeu30veKUZQIoID2qGgCDAakaQn59UeZJJ4cFGB8PVP2A==}
+    hasBin: true
 
   sisteransi@2.0.1:
     resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
@@ -6208,8 +6218,6 @@ snapshots:
 
   httpxy@0.5.6: {}
 
-  husky@9.1.7: {}
-
   ieee754@1.2.1: {}
 
   ignore@7.0.18: {}
@@ -6517,6 +6525,8 @@ snapshots:
       fnv1a-64: 0.1.2
     optionalDependencies:
       vite: 8.4.3(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)
+
+  nano-staged@1.0.2: {}
 
   nanoid@3.3.20: {}
 
@@ -7230,6 +7240,8 @@ snapshots:
       - supports-color
 
   setprototypeof@1.2.0: {}
+
+  simple-git-hooks@2.14.0: {}
 
   sisteransi@2.0.1: {}
 
