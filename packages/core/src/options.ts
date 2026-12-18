@@ -3,7 +3,7 @@ import type { Vector } from './types'
 /**
  * A controller object returned by `createTrigger()` that can be passed
  * as the `trigger` option. When a programmatic trigger is used, the ripple stops
- * listening for pointer events entirely. Use this if you need a wave to trigger
+ * listening for pointer events entirely. Use this if you need a ripple to trigger
  * as the result of some other action, or an event other than `pointerdown`.
  *
  * Because `MouseEvent`s and `PointerEvent`s have `x` and `y` properties, you
@@ -17,18 +17,18 @@ import type { Vector } from './types'
  */
 interface RippleTrigger {
   /**
-   * Starts the wave on the bound element.
+   * Starts the ripple on the bound element.
    *
    * Optionally accepts an `{ x, y }` position. Because `MouseEvent` and
    * `PointerEvent` both expose `x` and `y` properties, you can pass the event
-   * object directly. When omitted, the wave originates from the center of the
+   * object directly. When omitted, the ripple originates from the center of the
    * element.
    *
    * @see [press documentation](https://github.com/justintaddei/material-ripple#programmatic-control)
    */
   press: (position?: Vector) => void
   /**
-   * Cancels the wave immediately. This mirrors the internal behavior when the
+   * Cancels the ripple immediately. This mirrors the internal behavior when the
    * user scrolls away (or otherwise triggers a `pointercancel` event) during
    * the cancellation period.
    *
@@ -46,7 +46,7 @@ interface RippleTrigger {
 
 interface RippleOptions {
   /**
-   * The `background-color` of the wave.
+   * The `background-color` of the ripple.
    *
    * @remarks
    * You can set this to `currentColor` to automatically use the text-color of the element.
@@ -58,7 +58,7 @@ interface RippleOptions {
    */
   color: string
   /**
-   * The opacity of the wave when it first appears.
+   * The opacity of the ripple when it first appears.
    *
    * @default
    * 0.2
@@ -67,7 +67,7 @@ interface RippleOptions {
    */
   initialOpacity: number
   /**
-   * The opacity the wave should be when it has stopped moving.
+   * The opacity the ripple should be when it has stopped moving.
    *
    * @default
    * 0.1
@@ -76,7 +76,7 @@ interface RippleOptions {
    */
   finalOpacity: number
   /**
-   * The duration of the wave animation in seconds.
+   * The duration of the ripple animation in seconds.
    *
    * @default
    * 0.4
@@ -86,7 +86,7 @@ interface RippleOptions {
   duration: number
   /**
    * The duration of the "dissolve animation" in seconds.
-   * This is the fade-out animation that plays once the wave has reached its maximum size.
+   * This is the fade-out animation that plays once the ripple has reached its maximum size.
    *
    * @default
    * 0.15
@@ -94,7 +94,7 @@ interface RippleOptions {
    * @see [dissolveDuration documentation](https://github.com/justintaddei/material-ripple#dissolveduration)
    */
   dissolveDuration: number
-  /** When `true`, the wave will not dissolve until the user releases the pointer.
+  /** When `true`, the ripple will not dissolve until the user releases the pointer.
    *
    * @default
    * true
@@ -115,7 +115,7 @@ interface RippleOptions {
    * The delay, in milliseconds, during which the animation will be canceled if the user moves their figure/pointer (e.g. while scrolling).
    *
    * @note
-   * The wave will not appear until after the delay, meaning a delay greater than 100ms can make the site feel sluggish.
+   * The ripple will not appear until after the delay, meaning a delay greater than 100ms can make the site feel sluggish.
    *
    * @default
    * 75
@@ -141,7 +141,7 @@ interface RippleOptions {
   trigger: string | boolean | RippleTrigger
 
   /**
-   * Sets the tag name of the element used as the wave container. This is is useful in scenarios where the default `div` may interfere with `:last-of-type` selectors.
+   * Sets the tag name of the element used as the ripple container. This is useful in scenarios where the default `div` may interfere with `:last-of-type` selectors.
    *
    * @default
    * 'div'
@@ -151,7 +151,7 @@ interface RippleOptions {
   tagName: string
 
   /**
-   * Disables the wave effect on the element.
+   * Disables the ripple effect on the element.
    *
    * @default
    * false
@@ -161,7 +161,7 @@ interface RippleOptions {
   disabled: boolean
 
   /**
-   * If `true`, the wave effect will be disabled if the html `disabled` attribute is present on the element.
+   * If `true`, the ripple effect will be disabled if the html `disabled` attribute is present on the element.
    *
    * @example
    * ```html
@@ -177,7 +177,7 @@ interface RippleOptions {
   respectDisabledAttribute: boolean
 
   /**
-   * If `true`, the wave effect will be disabled if the user's `prefers-reduced-motion` preference is set to `reduce`.
+   * If `true`, the ripple effect will be disabled if the user's `prefers-reduced-motion` preference is set to `reduce`.
    *
    * @default
    * true

@@ -34,19 +34,19 @@ interface DirectiveList {
 const createDirectives = (globalUserOptions: Partial<RippleOptions> = {}): DirectiveList => {
   const { attach, attachTrigger } = createRipple(globalUserOptions)
 
-  const waves = new WeakMap<HTMLElement, RippleBinding>()
+  const ripples = new WeakMap<HTMLElement, RippleBinding>()
   const triggers = new WeakMap<HTMLElement, TriggerBinding>()
 
-  const waveDirective: ObjectDirective<HTMLElement, Partial<RippleOptions> | undefined> = {
+  const rippleDirective: ObjectDirective<HTMLElement, Partial<RippleOptions> | undefined> = {
     mounted(el, { value = {} }) {
-      waves.set(el, attach(el, value))
+      ripples.set(el, attach(el, value))
     },
     updated(el, { value = {} }) {
-      waves.get(el)?.update(value)
+      ripples.get(el)?.update(value)
     },
     unmounted(el) {
-      waves.get(el)?.destroy()
-      waves.delete(el)
+      ripples.get(el)?.destroy()
+      ripples.delete(el)
     },
   }
 
@@ -64,8 +64,8 @@ const createDirectives = (globalUserOptions: Partial<RippleOptions> = {}): Direc
   }
 
   return {
-    ripple: waveDirective,
-    vRipple: waveDirective,
+    ripple: rippleDirective,
+    vRipple: rippleDirective,
     rippleTrigger: triggerDirective,
     vRippleTrigger: triggerDirective,
   }

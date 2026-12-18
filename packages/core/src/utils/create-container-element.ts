@@ -1,5 +1,5 @@
 /**
- * Creates a container element for the wave.
+ * Creates a container element for the ripple.
  */
 export const createContainer = (
   {
@@ -10,17 +10,19 @@ export const createContainer = (
   }: CSSStyleDeclaration,
   tagName: string,
 ) => {
-  const waveContainer = document.createElement(tagName)
-  waveContainer.style.top = '0'
-  waveContainer.style.left = '0'
-  waveContainer.style.width = '100%'
-  waveContainer.style.height = '100%'
-  waveContainer.style.display = 'block'
-  waveContainer.style.position = 'absolute'
-  waveContainer.style.borderRadius = `${borderTopLeftRadius} ${borderTopRightRadius} ${borderBottomRightRadius} ${borderBottomLeftRadius}`
-  waveContainer.style.overflow = 'hidden'
-  waveContainer.style.pointerEvents = 'none'
-  waveContainer.dataset.materialRippleContainerInternal = 'true'
+  const rippleContainer = document.createElement(tagName)
 
-  return waveContainer
+  rippleContainer.style.top = '0'
+  rippleContainer.style.left = '0'
+  rippleContainer.style.width = '100%'
+  rippleContainer.style.height = '100%'
+  rippleContainer.style.display = 'block'
+  rippleContainer.style.position = 'absolute'
+  rippleContainer.style.borderRadius = `${borderTopLeftRadius} ${borderTopRightRadius} ${borderBottomRightRadius} ${borderBottomLeftRadius}`
+  rippleContainer.style.overflow = 'hidden'
+  rippleContainer.style.pointerEvents = 'none'
+
+  rippleContainer.dataset.materialRippleContainerInternal = 'true'
+
+  return rippleContainer
 }

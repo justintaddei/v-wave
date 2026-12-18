@@ -62,7 +62,7 @@ function createElement(rect: Partial<DOMRect> = {}): HTMLButtonElement {
   return el
 }
 
-function getWaveContainer(el: HTMLElement) {
+function getRippleContainer(el: HTMLElement) {
   return el.querySelector('[data-material-ripple-container-internal]')
 }
 
@@ -216,7 +216,7 @@ describe('ripple directive', () => {
   // -------------------------------------------------------------------------
 
   describe('mounted', () => {
-    test('marks the wave boundary on the element', () => {
+    test('marks the ripple boundary on the element', () => {
       const d = makeDirective()
       const el = createElement()
       mount(d, el)
@@ -232,17 +232,17 @@ describe('ripple directive', () => {
       expect(el.dataset.materialRippleBoundary).toBe('my-id')
     })
 
-    test('pointerdown on the element creates a wave container', () => {
+    test('pointerdown on the element creates a ripple container', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
       mount(d, el)
       firePointerDown(el)
 
-      expect(getWaveContainer(el)).not.toBeNull()
+      expect(getRippleContainer(el)).not.toBeNull()
     })
 
-    test('synthetic click (detail === 0) triggers a wave from the center of the element', () => {
-      // The click handler computes the element's center and passes it as the wave origin.
+    test('synthetic click (detail === 0) triggers a ripple from the center of the element', () => {
+      // The click handler computes the element's center and passes it as the ripple origin.
       // el rect: top:0, left:0, width:100, height:100 → center: { x: 50, y: 50 }
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
@@ -250,20 +250,20 @@ describe('ripple directive', () => {
 
       el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }))
 
-      // Wave element position is relative to el (top:0, left:0), so should be at (50, 50)
-      const waveEl = getWaveContainer(el)?.firstElementChild as HTMLElement
-      expect(waveEl.style.left).toBe('50px')
-      expect(waveEl.style.top).toBe('50px')
+      // Ripple element position is relative to el (top:0, left:0), so should be at (50, 50)
+      const rippleEl = getRippleContainer(el)?.firstElementChild as HTMLElement
+      expect(rippleEl.style.left).toBe('50px')
+      expect(rippleEl.style.top).toBe('50px')
     })
 
-    test('real click (detail > 0) does NOT trigger a wave', () => {
+    test('real click (detail > 0) does NOT trigger a ripple', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
       mount(d, el)
 
       el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
 
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
   })
 
@@ -307,7 +307,7 @@ describe('ripple directive', () => {
 
       expect(el.dataset.materialRippleBoundary).toBeUndefined()
       firePointerDown(el)
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
     test('detaches a programmatic trigger from the element', () => {
@@ -318,7 +318,7 @@ describe('ripple directive', () => {
       d.unmounted?.(el)
 
       trigger.press()
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
   })
 
@@ -363,7 +363,7 @@ describe('ripple directive', () => {
   // -------------------------------------------------------------------------
 
   describe('trigger option', () => {
-    test('trigger: false — wave fires even when a v-ripple-trigger descendant is present', () => {
+    test('trigger: false — ripple fires even when a v-ripple-trigger descendant is present', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
       mount(d, el, { trigger: false })
@@ -373,10 +373,10 @@ describe('ripple directive', () => {
       el.appendChild(trigger)
 
       firePointerDown(el)
-      expect(getWaveContainer(el)).not.toBeNull()
+      expect(getRippleContainer(el)).not.toBeNull()
     })
 
-    test('trigger: true — wave does NOT fire when clicking outside the trigger', () => {
+    test('trigger: true — ripple does NOT fire when clicking outside the trigger', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
 
@@ -388,10 +388,10 @@ describe('ripple directive', () => {
 
       // Dispatch on el, not on the trigger — composedPath won't include trigger
       firePointerDown(el)
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
-    test('trigger: true — wave fires when clicking directly on the trigger', () => {
+    test('trigger: true — ripple fires when clicking directly on the trigger', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
 
@@ -419,40 +419,40 @@ describe('ripple directive', () => {
           clientY: 10,
         }),
       )
-      expect(getWaveContainer(el)).not.toBeNull()
+      expect(getRippleContainer(el)).not.toBeNull()
     })
 
-    test('trigger: string ID — direct pointerdown on the wave element does NOT fire a wave', () => {
-      // When trigger is an ID, waves are fired exclusively by the trigger directive.
-      // A direct pointerdown on the wave element itself must be ignored.
+    test('trigger: string ID — direct pointerdown on the ripple element does NOT fire a ripple', () => {
+      // When trigger is an ID, ripples are fired exclusively by the trigger directive.
+      // A direct pointerdown on the ripple element itself must be ignored.
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
       mount(d, el, { trigger: 'my-id' })
 
       firePointerDown(el)
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
-    test('trigger: true — wave does NOT fire when no trigger descendant exists', () => {
-      // trigger: true requires a trigger element; if none is present no wave should appear.
+    test('trigger: true — ripple does NOT fire when no trigger descendant exists', () => {
+      // trigger: true requires a trigger element; if none is present no ripple should appear.
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
       mount(d, el, { trigger: true })
 
       firePointerDown(el)
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
-    test('trigger: "auto" — wave fires normally when no trigger element is present', () => {
+    test('trigger: "auto" — ripple fires normally when no trigger element is present', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
       mount(d, el, { trigger: 'auto' })
 
       firePointerDown(el)
-      expect(getWaveContainer(el)).not.toBeNull()
+      expect(getRippleContainer(el)).not.toBeNull()
     })
 
-    test('trigger: "auto" — wave requires trigger click when a trigger element is present', () => {
+    test('trigger: "auto" — ripple requires trigger click when a trigger element is present', () => {
       const d = makeDirective({ cancellationPeriod: 0 })
       const el = createElement()
 
@@ -464,7 +464,7 @@ describe('ripple directive', () => {
 
       // Click on el body (not the trigger)
       firePointerDown(el)
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
     // -----------------------------------------------------------------------
@@ -481,17 +481,17 @@ describe('ripple directive', () => {
         expect(el.dataset.materialRippleBoundary).toBeUndefined()
       })
 
-      test('pointerdown on the element does NOT create a wave', () => {
+      test('pointerdown on the element does NOT create a ripple', () => {
         const d = makeDirective({ cancellationPeriod: 0 })
         const el = createElement()
         const trigger = MaterialRipple.createTrigger()
         mount(d, el, { trigger })
 
         firePointerDown(el)
-        expect(getWaveContainer(el)).toBeNull()
+        expect(getRippleContainer(el)).toBeNull()
       })
 
-      test('press() without position fires a wave from the center of the element', () => {
+      test('press() without position fires a ripple from the center of the element', () => {
         // el rect: top:0, left:0, width:100, height:100 → center: { x:50, y:50 }
         const d = makeDirective({ cancellationPeriod: 0 })
         const el = createElement()
@@ -500,13 +500,13 @@ describe('ripple directive', () => {
 
         trigger.press()
 
-        const waveEl = getWaveContainer(el)?.firstElementChild as HTMLElement
-        expect(waveEl).not.toBeNull()
-        expect(waveEl.style.left).toBe('50px')
-        expect(waveEl.style.top).toBe('50px')
+        const rippleEl = getRippleContainer(el)?.firstElementChild as HTMLElement
+        expect(rippleEl).not.toBeNull()
+        expect(rippleEl.style.left).toBe('50px')
+        expect(rippleEl.style.top).toBe('50px')
       })
 
-      test('press(position) fires a wave from the given position', () => {
+      test('press(position) fires a ripple from the given position', () => {
         const d = makeDirective({ cancellationPeriod: 0 })
         const el = createElement()
         const trigger = MaterialRipple.createTrigger()
@@ -515,13 +515,13 @@ describe('ripple directive', () => {
         // el rect: top:0, left:0, so clientX/Y maps 1:1 to element-relative coords
         trigger.press({ x: 25, y: 75 })
 
-        const waveEl = getWaveContainer(el)?.firstElementChild as HTMLElement
-        expect(waveEl).not.toBeNull()
-        expect(waveEl.style.left).toBe('25px')
-        expect(waveEl.style.top).toBe('75px')
+        const rippleEl = getRippleContainer(el)?.firstElementChild as HTMLElement
+        expect(rippleEl).not.toBeNull()
+        expect(rippleEl.style.left).toBe('25px')
+        expect(rippleEl.style.top).toBe('75px')
       })
 
-      test('with waitForRelease: true, pointerup does NOT dissolve the wave', () => {
+      test('with waitForRelease: true, pointerup does NOT dissolve the ripple', () => {
         const d = makeDirective({ cancellationPeriod: 0 })
         const el = createElement()
         const trigger = MaterialRipple.createTrigger()
@@ -533,13 +533,13 @@ describe('ripple directive', () => {
         // Release via pointer (should have no effect with a controller trigger)
         document.dispatchEvent(new PointerEvent('pointerup'))
 
-        const container = getWaveContainer(el)
+        const container = getRippleContainer(el)
         expect(container).not.toBeNull()
-        const waveEl = container?.firstElementChild as HTMLElement
-        expect(waveEl.style.opacity).not.toBe('0')
+        const rippleEl = container?.firstElementChild as HTMLElement
+        expect(rippleEl.style.opacity).not.toBe('0')
       })
 
-      test('with waitForRelease: true, trigger.release() dissolves the wave', () => {
+      test('with waitForRelease: true, trigger.release() dissolves the ripple', () => {
         const d = makeDirective({ cancellationPeriod: 0 })
         const el = createElement()
         const trigger = MaterialRipple.createTrigger()
@@ -550,11 +550,11 @@ describe('ripple directive', () => {
 
         trigger.release()
 
-        const waveEl = getWaveContainer(el)?.firstElementChild as HTMLElement
-        expect(waveEl.style.opacity).toBe('0')
+        const rippleEl = getRippleContainer(el)?.firstElementChild as HTMLElement
+        expect(rippleEl.style.opacity).toBe('0')
       })
 
-      test('trigger.cancel() during cancellation period removes the wave', () => {
+      test('trigger.cancel() during cancellation period removes the ripple', () => {
         const d = makeDirective({ cancellationPeriod: 75 })
         const el = createElement()
         const trigger = MaterialRipple.createTrigger()
@@ -563,10 +563,10 @@ describe('ripple directive', () => {
         trigger.press()
         trigger.cancel()
 
-        expect(getWaveContainer(el)).toBeNull()
+        expect(getRippleContainer(el)).toBeNull()
       })
 
-      test('pointercancel does NOT cancel the wave when trigger is a controller', () => {
+      test('pointercancel does NOT cancel the ripple when trigger is a controller', () => {
         const d = makeDirective({ cancellationPeriod: 75 })
         const el = createElement()
         const trigger = MaterialRipple.createTrigger()
@@ -577,8 +577,8 @@ describe('ripple directive', () => {
         // pointercancel on the document should have no effect
         document.dispatchEvent(new PointerEvent('pointercancel'))
 
-        // The container should still exist (wave was NOT canceled)
-        expect(getWaveContainer(el)).not.toBeNull()
+        // The container should still exist (ripple was NOT canceled)
+        expect(getRippleContainer(el)).not.toBeNull()
       })
     })
   })
@@ -588,7 +588,7 @@ describe('ripple-trigger directive', () => {
   function makeDirectives(globalOpts: Partial<RippleOptions> = {}) {
     const result = MaterialRipple.createDirectives(globalOpts)
     return {
-      wave: result.ripple as Record<string, (...args: unknown[]) => unknown>,
+      ripple: result.ripple as Record<string, (...args: unknown[]) => unknown>,
       trigger: result.rippleTrigger as Record<string, (...args: unknown[]) => unknown>,
     }
   }
@@ -615,14 +615,14 @@ describe('ripple-trigger directive', () => {
       expect(el.dataset.materialRippleTrigger).toBe('my-id')
     })
 
-    test('trigger with an ID fires wave on associated v-ripple element', () => {
-      const { wave: waveDir, trigger: triggerDir } = makeDirectives({
+    test('trigger with an ID fires ripple on associated v-ripple element', () => {
+      const { ripple: rippleDir, trigger: triggerDir } = makeDirectives({
         cancellationPeriod: 0,
       })
 
       // Set up the v-ripple element with a boundary matching the trigger ID
-      const waveEl = createElement()
-      mount(waveDir, waveEl, { trigger: 'btn-id' })
+      const rippleEl = createElement()
+      mount(rippleDir, rippleEl, { trigger: 'btn-id' })
 
       // Set up the trigger element
       const triggerEl = document.createElement('button')
@@ -637,17 +637,17 @@ describe('ripple-trigger directive', () => {
         }),
       )
 
-      expect(getWaveContainer(waveEl)).not.toBeNull()
+      expect(getRippleContainer(rippleEl)).not.toBeNull()
     })
 
-    test('trigger with ID: synthetic click uses center of trigger as wave origin', () => {
-      const { wave: waveDir, trigger: triggerDir } = makeDirectives({
+    test('trigger with ID: synthetic click uses center of trigger as ripple origin', () => {
+      const { ripple: rippleDir, trigger: triggerDir } = makeDirectives({
         cancellationPeriod: 0,
       })
 
-      // waveEl rect top: 0, left: 0 (from createElement default)
-      const waveEl = createElement()
-      mount(waveDir, waveEl, { trigger: 'btn-id' })
+      // rippleEl rect top: 0, left: 0 (from createElement default)
+      const rippleEl = createElement()
+      mount(rippleDir, rippleEl, { trigger: 'btn-id' })
 
       const triggerEl = document.createElement('button')
       // Trigger center = { x: 10 + 20/2, y: 10 + 20/2 } = { x: 20, y: 20 }
@@ -668,19 +668,19 @@ describe('ripple-trigger directive', () => {
       // detail === 0 → synthetic click; origin should be center of triggerEl
       triggerEl.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }))
 
-      // relative to waveEl (top:0, left:0): x=20, y=20
-      const waveElChild = getWaveContainer(waveEl)?.firstElementChild as HTMLElement
-      expect(waveElChild.style.left).toBe('20px')
-      expect(waveElChild.style.top).toBe('20px')
+      // relative to rippleEl (top:0, left:0): x=20, y=20
+      const rippleElChild = getRippleContainer(rippleEl)?.firstElementChild as HTMLElement
+      expect(rippleElChild.style.left).toBe('20px')
+      expect(rippleElChild.style.top).toBe('20px')
     })
 
-    test('trigger with ID: real click (detail > 0) does NOT fire wave', () => {
-      const { wave: waveDir, trigger: triggerDir } = makeDirectives({
+    test('trigger with ID: real click (detail > 0) does NOT fire ripple', () => {
+      const { ripple: rippleDir, trigger: triggerDir } = makeDirectives({
         cancellationPeriod: 0,
       })
 
-      const waveEl = createElement()
-      mount(waveDir, waveEl, { trigger: 'btn-id' })
+      const rippleEl = createElement()
+      mount(rippleDir, rippleEl, { trigger: 'btn-id' })
 
       const triggerEl = document.createElement('button')
       document.body.appendChild(triggerEl)
@@ -688,7 +688,7 @@ describe('ripple-trigger directive', () => {
 
       triggerEl.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
 
-      expect(getWaveContainer(waveEl)).toBeNull()
+      expect(getRippleContainer(rippleEl)).toBeNull()
     })
   })
 
@@ -698,12 +698,12 @@ describe('ripple-trigger directive', () => {
 
   describe('updated', () => {
     test('updated to a non-"true" arg registers event listeners', () => {
-      const { wave: waveDir, trigger: triggerDir } = makeDirectives({
+      const { ripple: rippleDir, trigger: triggerDir } = makeDirectives({
         cancellationPeriod: 0,
       })
 
-      const waveEl = createElement()
-      mount(waveDir, waveEl, { trigger: 'dyn-id' })
+      const rippleEl = createElement()
+      mount(rippleDir, rippleEl, { trigger: 'dyn-id' })
 
       const triggerEl = document.createElement('button')
       document.body.appendChild(triggerEl)
@@ -718,16 +718,16 @@ describe('ripple-trigger directive', () => {
           clientY: 50,
         }),
       )
-      expect(getWaveContainer(waveEl)).not.toBeNull()
+      expect(getRippleContainer(rippleEl)).not.toBeNull()
     })
 
     test('updated back to "true" removes event listeners', () => {
-      const { wave: waveDir, trigger: triggerDir } = makeDirectives({
+      const { ripple: rippleDir, trigger: triggerDir } = makeDirectives({
         cancellationPeriod: 0,
       })
 
-      const waveEl = createElement()
-      mount(waveDir, waveEl, { trigger: 'dyn-id' })
+      const rippleEl = createElement()
+      mount(rippleDir, rippleEl, { trigger: 'dyn-id' })
 
       const triggerEl = document.createElement('button')
       document.body.appendChild(triggerEl)
@@ -742,7 +742,7 @@ describe('ripple-trigger directive', () => {
           clientY: 50,
         }),
       )
-      expect(getWaveContainer(waveEl)).toBeNull()
+      expect(getRippleContainer(rippleEl)).toBeNull()
     })
   })
 
@@ -751,13 +751,13 @@ describe('ripple-trigger directive', () => {
   // -------------------------------------------------------------------------
 
   describe('unmounted', () => {
-    test('stops triggering waves and removes the marker', () => {
-      const { wave: waveDir, trigger: triggerDir } = makeDirectives({
+    test('stops triggering ripples and removes the marker', () => {
+      const { ripple: rippleDir, trigger: triggerDir } = makeDirectives({
         cancellationPeriod: 0,
       })
 
-      const waveEl = createElement()
-      mount(waveDir, waveEl, { trigger: 'btn-id' })
+      const rippleEl = createElement()
+      mount(rippleDir, rippleEl, { trigger: 'btn-id' })
 
       const triggerEl = document.createElement('button')
       document.body.appendChild(triggerEl)
@@ -766,7 +766,7 @@ describe('ripple-trigger directive', () => {
 
       expect(triggerEl.dataset.materialRippleTrigger).toBeUndefined()
       firePointerDown(triggerEl)
-      expect(getWaveContainer(waveEl)).toBeNull()
+      expect(getRippleContainer(rippleEl)).toBeNull()
     })
   })
 })

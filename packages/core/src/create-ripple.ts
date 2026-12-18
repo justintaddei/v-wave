@@ -1,9 +1,9 @@
 import { DEFAULT_RIPPLE_OPTIONS, type RippleOptions, type RippleTrigger } from './options'
 import type { Vector } from './types'
-import { markWaveBoundary } from './utils/mark-wave-boundary'
+import { markRippleBoundary } from './utils/mark-ripple-boundary'
 import { triggerIsController } from './utils/trigger-is-controller'
 import { triggerIsID } from './utils/trigger-is-id'
-import { wave } from './wave'
+import { ripple } from './ripple'
 
 /** The options of each element with a ripple attached, as passed to `attach()` or `update()`. */
 const optionMap = new WeakMap<HTMLElement, Partial<RippleOptions> | null>()
@@ -52,7 +52,7 @@ const createActivationHandler =
     const options = { ...globalOptions, ...optionMap.get(el) }
 
     const activate = () =>
-      wave(position ?? event, el, {
+      ripple(position ?? event, el, {
         ...options,
         waitForRelease: position ? false : options.waitForRelease,
       })
@@ -147,7 +147,7 @@ const createRipple = (globalUserOptions: Partial<RippleOptions> = {}): Ripple =>
       const origin = isSyntheticClick ? getCenter(triggerEl) : event
 
       const options = { ...globalOptions, ...optionMap.get(el) }
-      wave(origin, el, {
+      ripple(origin, el, {
         ...options,
         waitForRelease: isSyntheticClick ? false : options.waitForRelease,
       })
@@ -168,9 +168,9 @@ const createRipple = (globalUserOptions: Partial<RippleOptions> = {}): Ripple =>
 
       removeListeners = () => trigger._set_press(() => {})
     } else {
-      markWaveBoundary(el, trigger)
+      markRippleBoundary(el, trigger)
 
-      // Keyboard-activated clicks (`detail === 0`) wave from the center of the element
+      // Keyboard-activated clicks (`detail === 0`) ripple from the center of the element
       const handleClick = (event: MouseEvent) => {
         if (event.detail !== 0) return
 
@@ -189,7 +189,7 @@ const createRipple = (globalUserOptions: Partial<RippleOptions> = {}): Ripple =>
     return {
       update(newOptions = {}) {
         optionMap.set(el, newOptions)
-        markWaveBoundary(el, newOptions?.trigger ?? globalOptions.trigger)
+        markRippleBoundary(el, newOptions?.trigger ?? globalOptions.trigger)
       },
       destroy() {
         removeListeners()

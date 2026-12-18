@@ -30,7 +30,7 @@ function render(ui: ReactNode) {
   act(() => root.render(ui))
 }
 
-function getWaveContainer(el: Element) {
+function getRippleContainer(el: Element) {
   return el.querySelector('[data-material-ripple-container-internal]')
 }
 
@@ -87,7 +87,7 @@ describe('useRipple', () => {
 
     expect(button.dataset.materialRippleBoundary).toBe('true')
     firePointerDown(button)
-    expect(getWaveContainer(button)).not.toBeNull()
+    expect(getRippleContainer(button)).not.toBeNull()
   })
 
   test('one ref works for several elements', () => {
@@ -106,8 +106,8 @@ describe('useRipple', () => {
     firePointerDown(byTestId('first'))
     firePointerDown(byTestId('second'))
 
-    expect(getWaveContainer(byTestId('first'))).not.toBeNull()
-    expect(getWaveContainer(byTestId('second'))).not.toBeNull()
+    expect(getRippleContainer(byTestId('first'))).not.toBeNull()
+    expect(getRippleContainer(byTestId('second'))).not.toBeNull()
   })
 
   test('returns the same ref across renders with equal options', () => {
@@ -141,8 +141,8 @@ describe('useRipple', () => {
     render(<Button options={{ color: 'blue' }} />)
     firePointerDown(byTestId('button'))
 
-    const wave = getWaveContainer(byTestId('button'))?.firstElementChild as HTMLElement
-    expect(wave.style.background).toBe('blue')
+    const ripple = getRippleContainer(byTestId('button'))?.firstElementChild as HTMLElement
+    expect(ripple.style.background).toBe('blue')
   })
 
   test('cleans up when the component unmounts', () => {
@@ -153,7 +153,7 @@ describe('useRipple', () => {
 
     expect(button.dataset.materialRippleBoundary).toBeUndefined()
     firePointerDown(button)
-    expect(getWaveContainer(button)).toBeNull()
+    expect(getRippleContainer(button)).toBeNull()
   })
 
   test('cleans up an element removed while the component stays mounted', () => {
@@ -169,7 +169,7 @@ describe('useRipple', () => {
 
     expect(button.dataset.materialRippleBoundary).toBeUndefined()
     firePointerDown(button)
-    expect(getWaveContainer(button)).toBeNull()
+    expect(getRippleContainer(button)).toBeNull()
   })
 
   test('attaches once in StrictMode', () => {
@@ -180,7 +180,7 @@ describe('useRipple', () => {
     )
     firePointerDown(byTestId('button'))
 
-    expect(getWaveContainer(byTestId('button'))?.children).toHaveLength(1)
+    expect(getRippleContainer(byTestId('button'))?.children).toHaveLength(1)
   })
 
   test('renders on the server without the ripple', () => {
@@ -210,10 +210,10 @@ describe('useRippleTrigger', () => {
     render(<Search />)
 
     firePointerDown(byTestId('input'))
-    expect(getWaveContainer(byTestId('label'))).toBeNull()
+    expect(getRippleContainer(byTestId('label'))).toBeNull()
 
     firePointerDown(byTestId('trigger'))
-    expect(getWaveContainer(byTestId('label'))).not.toBeNull()
+    expect(getRippleContainer(byTestId('label'))).not.toBeNull()
   })
 
   test('with an ID, starts the ripple of the elements with that trigger', () => {
@@ -231,12 +231,12 @@ describe('useRippleTrigger', () => {
 
     render(<Pair id="other" />)
     firePointerDown(byTestId('trigger'))
-    expect(getWaveContainer(byTestId('target'))).toBeNull()
+    expect(getRippleContainer(byTestId('target'))).toBeNull()
 
     render(<Pair id="target" />)
     expect(byTestId('trigger').dataset.materialRippleTrigger).toBe('target')
     firePointerDown(byTestId('trigger'))
-    expect(getWaveContainer(byTestId('target'))).not.toBeNull()
+    expect(getRippleContainer(byTestId('target'))).not.toBeNull()
   })
 
   test('combines with a ripple on the same element', () => {
@@ -262,7 +262,7 @@ describe('useRippleTrigger', () => {
     render(<Both />)
     const button = byTestId('both')
     firePointerDown(button)
-    expect(getWaveContainer(button)).not.toBeNull()
+    expect(getRippleContainer(button)).not.toBeNull()
 
     render(null)
     expect(button.dataset.materialRippleBoundary).toBeUndefined()
@@ -298,9 +298,9 @@ describe('createTrigger', () => {
 
     render(<Controlled />)
     firePointerDown(byTestId('button'))
-    expect(getWaveContainer(byTestId('button'))).toBeNull()
+    expect(getRippleContainer(byTestId('button'))).toBeNull()
 
     act(() => trigger?.press())
-    expect(getWaveContainer(byTestId('button'))).not.toBeNull()
+    expect(getRippleContainer(byTestId('button'))).not.toBeNull()
   })
 })

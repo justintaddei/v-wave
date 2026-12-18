@@ -18,7 +18,7 @@ function createElement(): HTMLButtonElement {
   return el
 }
 
-function getWaveContainer(el: HTMLElement) {
+function getRippleContainer(el: HTMLElement) {
   return el.querySelector('[data-material-ripple-container-internal]')
 }
 
@@ -45,7 +45,7 @@ afterEach(() => {
 })
 
 describe('attach()', () => {
-  test('waves on pointerdown and marks the boundary', () => {
+  test('ripples on pointerdown and marks the boundary', () => {
     const { attach } = createRipple({ cancellationPeriod: 0 })
     const el = createElement()
     attach(el)
@@ -53,7 +53,7 @@ describe('attach()', () => {
     expect(el.dataset.materialRippleBoundary).toBe('true')
 
     firePointerDown(el)
-    expect(getWaveContainer(el)).not.toBeNull()
+    expect(getRippleContainer(el)).not.toBeNull()
   })
 
   test('accepts null options', () => {
@@ -62,7 +62,7 @@ describe('attach()', () => {
     attach(el, null)
 
     firePointerDown(el)
-    expect(getWaveContainer(el)).not.toBeNull()
+    expect(getRippleContainer(el)).not.toBeNull()
   })
 
   test('update() replaces the options', () => {
@@ -72,7 +72,7 @@ describe('attach()', () => {
 
     binding.update({ disabled: true })
     firePointerDown(el)
-    expect(getWaveContainer(el)).toBeNull()
+    expect(getRippleContainer(el)).toBeNull()
   })
 
   describe('destroy()', () => {
@@ -83,7 +83,7 @@ describe('attach()', () => {
 
       firePointerDown(el)
       el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }))
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
     test('removes the boundary, so ID triggers no longer reach the element', () => {
@@ -96,7 +96,7 @@ describe('attach()', () => {
       const triggerEl = createElement()
       attachTrigger(triggerEl, 'id')
       firePointerDown(triggerEl)
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
 
     test('detaches a programmatic trigger from the element', () => {
@@ -106,7 +106,7 @@ describe('attach()', () => {
       attach(el, { trigger }).destroy()
 
       trigger.press()
-      expect(getWaveContainer(el)).toBeNull()
+      expect(getRippleContainer(el)).toBeNull()
     })
   })
 })
@@ -131,10 +131,10 @@ describe('attachTrigger()', () => {
 
     expect(triggerEl.dataset.materialRippleTrigger).toBe('new-id')
     firePointerDown(triggerEl)
-    expect(getWaveContainer(el)).not.toBeNull()
+    expect(getRippleContainer(el)).not.toBeNull()
   })
 
-  test('destroy() stops triggering waves and removes the marker', () => {
+  test('destroy() stops triggering ripples and removes the marker', () => {
     const { attach, attachTrigger } = createRipple({ cancellationPeriod: 0 })
     const el = createElement()
     attach(el, { trigger: 'id' })
@@ -144,6 +144,6 @@ describe('attachTrigger()', () => {
 
     expect(triggerEl.dataset.materialRippleTrigger).toBeUndefined()
     firePointerDown(triggerEl)
-    expect(getWaveContainer(el)).toBeNull()
+    expect(getRippleContainer(el)).toBeNull()
   })
 })
