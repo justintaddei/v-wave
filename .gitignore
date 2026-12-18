@@ -1,4 +1,9 @@
 node_modules
 dist
+.nuxt
 .vscode
 coverage
+*.tgz
+
+# Copied from the repository root when the packages are packed
+packages/*/LICENSE

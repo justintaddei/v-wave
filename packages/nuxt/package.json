@@ -1,0 +1,80 @@
+{
+  "name": "@material-ripple/nuxt",
+  "version": "3.1.1",
+  "description": "Nuxt module for @material-ripple/vue, the material-ripple directive for Vue that actually works",
+  "keywords": [
+    "directive",
+    "material ripple",
+    "material-ripple",
+    "nuxt",
+    "nuxt-module",
+    "ripple",
+    "v-wave",
+    "vue",
+    "wave"
+  ],
+  "homepage": "https://github.com/justintaddei/material-ripple/tree/master/packages/nuxt#readme",
+  "license": "MIT",
+  "author": {
+    "name": "Justin Taddei",
+    "email": "justin@justintaddei.com",
+    "url": "https://justintaddei.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justintaddei/material-ripple.git",
+    "directory": "packages/nuxt"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./src/module.ts",
+  "exports": {
+    ".": {
+      "types": "./.nuxt/module-builder/types.d.mts",
+      "import": "./src/module.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "main": "./dist/module.mjs",
+    "exports": {
+      ".": {
+        "types": "./dist/types.d.mts",
+        "import": "./dist/module.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm run prepack",
+    "dev:prepare": "nuxt-module-build prepare",
+    "test:types": "vue-tsc -b --noEmit",
+    "prepack": "tsdown && node ../../scripts/copy-root-files.ts LICENSE"
+  },
+  "dependencies": {
+    "@material-ripple/vue": "workspace:*",
+    "@nuxt/kit": "catalog:nuxt"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@nuxt/schema": "catalog:nuxt",
+    "nuxt": "catalog:nuxt",
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:nuxt",
+    "vue-tsc": "catalog:nuxt"
+  },
+  "peerDependencies": {
+    "@nuxt/schema": "^4.0.0 || ^5.0.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@nuxt/schema": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

@@ -1,15 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES2016",
-    "module": "ESNext",
-    "lib": ["DOM", "es2016"],
-    "noUncheckedIndexedAccess": true,
+    "target": "ESNext",
+    "module": "NodeNext",
+    "types": ["node"],
     "skipLibCheck": true,
-    "noEmit": true,
-    "paths": {
-      "v-wave": ["./src/core/index.ts"],
-      "#app": ["./node_modules/nuxt/dist/app/index.d.ts"]
-    }
+    "noEmit": true
   },
-  "include": ["src", "test"]
+  "include": ["scripts", "*.config.ts"]
 }
