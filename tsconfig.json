@@ -1,17 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES2016",
-    "module": "es2015",
-    "lib": ["DOM", "es2016"],
-    "removeComments": false,
-    "moduleResolution": "Bundler",
-    "declaration": true,
-    "outDir": "./dist",
-    "strict": true,
-    "noImplicitAny": true,
-    "noUncheckedIndexedAccess": true,
+    "target": "ESNext",
+    "module": "NodeNext",
+    "types": ["node"],
+    "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "nuxt"]
+  "include": ["scripts", "*.config.ts"]
 }

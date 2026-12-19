@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`has documented default options 1`] = `
+{
+  "cancellationPeriod": 75,
+  "color": "currentColor",
+  "directive": "ripple",
+  "disabled": false,
+  "dissolveDuration": 0.15,
+  "duration": 0.4,
+  "easing": "ease-out",
+  "finalOpacity": 0.1,
+  "initialOpacity": 0.2,
+  "respectDisabledAttribute": true,
+  "respectPrefersReducedMotion": true,
+  "stopPropagation": false,
+  "tagName": "div",
+  "trigger": "auto",
+  "waitForRelease": true,
+}
+`;

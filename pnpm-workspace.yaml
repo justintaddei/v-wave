@@ -1,2 +1,42 @@
-onlyBuiltDependencies:
-  - esbuild
+packages:
+  - packages/*
+allowBuilds:
+  esbuild: false
+  simple-git-hooks: false
+verifyDepsBeforeRun: install
+minimumReleaseAgeExcludePrune: true
+catalogPrune: true
+permissions:
+  tsdown:
+    skills: false
+
+catalogs:
+  dev:
+    '@types/node': ^24.19.5
+    '@vitest/coverage-v8': ^5.1.2
+    jsdom: ^31.3.0
+    nano-staged: ^1.0.2
+    oxfmt: ^0.83.0
+    oxlint: ^1.98.0
+    simple-git-hooks: ^2.14.0
+    tsdown: ^0.23.10
+    tsrs: 7.1.0-rc.5
+    vitest: ^5.1.2
+  nuxt:
+    '@nuxt/kit': ^4.7.1
+    '@nuxt/module-builder': ^2.0.0-alpha.2
+    '@nuxt/schema': ^4.7.1
+    nuxt: ^4.7.1
+    typescript: npm:@typescript/typescript6@^6.0.2
+    vue-tsc: ^3.4.3
+  react:
+    '@types/react': ^19.3.4
+    '@types/react-dom': ^19.3.0
+    react: ^19.3.1
+    react-dom: ^19.3.1
+  vue:
+    vue: ^3.5.47
+
+patchedDependencies:
+  # TODO: remove once https://github.com/nuxt/module-builder/pull/874 is released
+  '@nuxt/module-builder@2.0.0-alpha.2': patches/@nuxt__module-builder@2.0.0-alpha.2.patch

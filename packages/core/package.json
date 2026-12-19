@@ -1,0 +1,67 @@
+{
+  "name": "@material-ripple/core",
+  "version": "3.1.1",
+  "description": "The material ripple effect that actually works, for vanilla JavaScript and any framework",
+  "keywords": [
+    "animation",
+    "material",
+    "material ripple",
+    "material-ripple",
+    "ripple",
+    "vanilla",
+    "wave"
+  ],
+  "homepage": "https://github.com/justintaddei/material-ripple/tree/master/packages/core#readme",
+  "license": "MIT",
+  "author": {
+    "name": "Justin Taddei",
+    "email": "justin@justintaddei.com",
+    "url": "https://justintaddei.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justintaddei/material-ripple.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "@material-ripple/source": "./src/index.ts",
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./package.json": "./package.json"
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "tsdown && node ../../scripts/copy-root-files.ts LICENSE"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

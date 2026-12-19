@@ -1,0 +1,29 @@
+diff --git a/dist/prepare-DIPrJyql.mjs b/dist/prepare-DIPrJyql.mjs
+index ecdedbba77bd172a57d71a141aeec549628699da..fdf58a835b62021e4a89de3a2e123202dea0ffa2 100644
+--- a/dist/prepare-DIPrJyql.mjs
++++ b/dist/prepare-DIPrJyql.mjs
+@@ -14,6 +14,10 @@ import { createFilesMatcher, parseTsconfig } from "get-tsconfig";
+ import { glob, globSync } from "tinyglobby";
+ import { createHash, randomUUID } from "node:crypto";
+ import { execFile } from "node:child_process";
++import * as nodeFs from "node:fs";
++import * as nodeModule from "node:module";
++import * as nodePath from "node:path";
++import * as nodeUrl from "node:url";
+ // src/transpile/cache.ts
+ const MANIFEST_KINDS = [
+ 	"files",
+@@ -1534,7 +1538,12 @@ async function findPackage(cwd, engine) {
+ 	let exe;
+ 	try {
+ 		const { default: getExePath } = await import(pathToFileURL(join(dir, "lib/getExePath.js")).href);
+-		exe = getExePath();
++		exe = getExePath({
++			fs: nodeFs,
++			module: nodeModule,
++			path: nodePath,
++			url: nodeUrl
++		});
+ 	} catch (error) {
+ 		throw new NativeEngineError(engine, "platform", `\`${packageName}@${version}\` has no binary for ${process.platform}-${process.arch} (${(error instanceof Error ? error.message : String(error)).split("\n")[0]})`, { cause: error });
+ 	}

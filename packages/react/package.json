@@ -1,0 +1,74 @@
+{
+  "name": "@material-ripple/react",
+  "version": "3.1.1",
+  "description": "The material ripple hook for React that actually works",
+  "keywords": [
+    "animation",
+    "hook",
+    "material",
+    "material ripple",
+    "material-ripple",
+    "react",
+    "react-hooks",
+    "react-ripple",
+    "ripple",
+    "use-ripple",
+    "use-wave",
+    "wave"
+  ],
+  "homepage": "https://github.com/justintaddei/material-ripple/tree/master/packages/react#readme",
+  "license": "MIT",
+  "author": {
+    "name": "Justin Taddei",
+    "email": "justin@justintaddei.com",
+    "url": "https://justintaddei.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justintaddei/material-ripple.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "tsdown && node ../../scripts/copy-root-files.ts LICENSE"
+  },
+  "dependencies": {
+    "@material-ripple/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "@vitest/coverage-v8": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "tsdown": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

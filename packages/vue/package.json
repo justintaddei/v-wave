@@ -1,0 +1,73 @@
+{
+  "name": "@material-ripple/vue",
+  "version": "3.1.1",
+  "description": "The material ripple directive for Vue that actually works",
+  "keywords": [
+    "animation",
+    "directive",
+    "material",
+    "material ripple",
+    "material-ripple",
+    "ripple",
+    "v-ripple",
+    "v-ripple-directive",
+    "v-ripple-effect",
+    "v-wave",
+    "vue",
+    "vue-rip",
+    "vue-ripple",
+    "wave"
+  ],
+  "homepage": "https://github.com/justintaddei/material-ripple/tree/master/packages/vue#readme",
+  "license": "MIT",
+  "author": {
+    "name": "Justin Taddei",
+    "email": "justin@justintaddei.com",
+    "url": "https://justintaddei.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justintaddei/material-ripple.git",
+    "directory": "packages/vue"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "tsdown && node ../../scripts/copy-root-files.ts LICENSE"
+  },
+  "dependencies": {
+    "@material-ripple/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "vitest": "catalog:dev",
+    "vue": "catalog:vue"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}
