@@ -1,4 +1,4 @@
-![Material Ripple](https://raw.githubusercontent.com/justintaddei/material-ripple/assets/logo-small.png)
+![Material Ripple](./.github/assets/hero.jpg)
 
 # Material Ripple
 
