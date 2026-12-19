@@ -36,3 +36,7 @@ catalogs:
     react-dom: ^19.3.1
   vue:
     vue: ^3.5.47
+
+patchedDependencies:
+  # TODO: remove once https://github.com/nuxt/module-builder/pull/874 is released
+  '@nuxt/module-builder@2.0.0-alpha.2': patches/@nuxt__module-builder@2.0.0-alpha.2.patch
